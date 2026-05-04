@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UniShare - Admin Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* --- CSS VARIABLES & RESET --- */
+        :root {
+            --primary-bg: #f4f5f8;
+            --hero-bg: #e5eaf4;
+            --text-dark: #1e293b;
+            --text-muted: #64748b;
+            --blue-accent: #2c4d8c;
+            --btn-blue: #2f56a6;
+            --border-color: #d1d5db;
+            --white: #ffffff;
+            --gold: #eab308;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--primary-bg);
+            color: var(--text-dark);
+        }
+
+        /* --- HEADER --- */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 40px;
+            background-color: var(--white);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: black;
+            display: flex;
+            align-items: center;
+        }
+
+        .search-container {
+            position: relative;
+        }
+
+        .search-container input {
+            background-color: #f1f5f9;
+            border: none;
+            border-radius: 20px;
+            padding: 8px 15px 8px 35px;
+            outline: none;
+            width: 40px;
+            transition: width 0.3s;
+        }
+
+        .search-container input:focus {
+            width: 250px;
+        }
+
+        .search-container i {
+            position: absolute;
+            left: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            color: var(--blue-accent);
+            font-weight: 500;
+        }
+
+        .header-right a {
+            text-decoration: none;
+            color: var(--blue-accent);
+        }
+
+        .avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: #ccc;
+            object-fit: cover;
+        }
+
+        /* --- MAIN LAYOUT --- */
+        .container {
+            display: grid;
+            grid-template-columns: 220px 1fr;
+            gap: 20px;
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 0 20px;
+            align-items: start;
+        }
+
+        .card {
+            background-color: var(--white);
+            border: 1px solid var(--border-color);
+            padding: 15px;
+            margin-bottom: 15px;
+        }
+
+        .card-title {
+            color: var(--blue-accent);
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        /* --- LEFT SIDEBAR --- */
+        .filter-group {
+            margin-bottom: 12px;
+        }
+
+        .filter-group label {
+            display: block;
+            color: var(--blue-accent);
+            font-weight: 600;
+            margin-bottom: 5px;
+            font-size: 14px;
+        }
+
+        .filter-group input, 
+        .filter-group select {
+            width: 100%;
+            padding: 6px;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            color: var(--text-dark);
+        }
+
+        .section-title {
+            color: var(--text-dark);
+            font-size: 15px;
+            font-weight: 600;
+            margin-top: 20px;
+            margin-bottom: 10px;
+        }
+
+        /* --- MAIN CONTENT --- */
+        .admin-content {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .section-header h2 {
+            color: var(--text-dark);
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .search-bar {
+            display: flex;
+            gap: 10px;
+        }
+
+        .search-bar input {
+            flex: 1;
+            padding: 8px 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            font-size: 13px;
+        }
+
+        .search-btn {
+            padding: 8px 15px;
+            background-color: var(--btn-blue);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 13px;
+        }
+
+        .view-toggle {
+            display: flex;
+            gap: 5px;
+        }
+
+        .view-btn {
+            padding: 8px 10px;
+            border: 1px solid var(--border-color);
+            background-color: var(--white);
+            cursor: pointer;
+            border-radius: 4px;
+            color: var(--text-muted);
+            transition: all 0.3s;
+        }
+
+        .view-btn.active {
+            background-color: var(--btn-blue);
+            color: white;
+            border-color: var(--btn-blue);
+        }
+
+        /* --- POST ITEM --- */
+        .post-item {
+            border-left: 4px solid var(--blue-accent);
+            padding-left: 12px;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .post-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .post-item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 8px;
+        }
+
+        .post-item-title {
+            color: var(--blue-accent);
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .post-item-meta {
+            color: var(--text-muted);
+            font-size: 12px;
+            margin-bottom: 5px;
+        }
+
+        .post-item-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .action-icon-btn {
+            padding: 6px 10px;
+            border: none;
+            background-color: transparent;
+            cursor: pointer;
+            font-size: 14px;
+            color: var(--text-muted);
+            transition: color 0.3s;
+        }
+
+        .action-icon-btn:hover {
+            color: var(--btn-blue);
+        }
+
+        .delete-btn {
+            padding: 6px 10px;
+            background-color: #fee2e2;
+            color: #dc2626;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 12px;
+            transition: all 0.3s;
+        }
+
+        .delete-btn:hover {
+            background-color: #fecaca;
+        }
+
+        /* --- USER ITEM --- */
+        .user-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px;
+            border-bottom: 1px solid #eee;
+            align-items: flex-start;
+        }
+
+        .user-item:last-child {
+            border-bottom: none;
+        }
+
+        .user-info {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+        }
+
+        .user-details h4 {
+            color: var(--text-dark);
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 3px;
+        }
+
+        .user-details p {
+            color: var(--text-muted);
+            font-size: 12px;
+        }
+
+        .user-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .user-action-btn {
+            padding: 6px 10px;
+            border: none;
+            background-color: transparent;
+            cursor: pointer;
+            color: var(--text-muted);
+            transition: color 0.3s;
+            font-size: 14px;
+        }
+
+        .user-action-btn:hover {
+            color: var(--btn-blue);
+        }
+
+        .remove-btn {
+            padding: 6px 10px;
+            background-color: #fee2e2;
+            color: #dc2626;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+            transition: all 0.3s;
+        }
+
+        .remove-btn:hover {
+            background-color: #fecaca;
+        }
+
+        .sort-dropdown {
+            padding: 8px 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            background-color: var(--white);
+            cursor: pointer;
+            font-size: 13px;
+            color: var(--text-dark);
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        /* --- NAVBAR --- */
+        .navbar {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            background-color: var(--white);
+            border-bottom: 2px solid var(--border-color);
+            padding: 8px 40px;
+        }
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            padding: 8px 18px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-muted);
+            transition: all 0.2s;
+        }
+        .nav-link:hover { background-color: #f1f5f9; color: var(--blue-accent); }
+        .nav-link.active { background-color: var(--blue-accent); color: white; }
+        .nav-link i { font-size: 15px; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-left">
+            <div class="logo"><i class="fa-solid fa-graduation-cap"></i> U</div>
+            <div class="search-container">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" placeholder="">
+            </div>
+        </div>
+        <div class="header-right">
+            <a href="#">Help</a>
+            <a href="#">logout</a>
+            <img src="https://i.pravatar.cc/100?img=11" alt="User Avatar" class="avatar">
+        </div>
+    </header>
+
+    <nav class="navbar">
+        <a href="00-Home-Page.html" class="nav-link"><i class="fa-solid fa-house"></i> Home</a>
+        <a href="02-Posts-Page.html" class="nav-link"><i class="fa-solid fa-pen-to-square"></i> Posts</a>
+        <a href="04-Admin-Page.html" class="nav-link active"><i class="fa-solid fa-shield-halved"></i> Admin</a>
+        <a href="auth.php?logout=1" class="nav-link"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+    </nav>
+
+    <div class="container">
+        
+        <!-- LEFT SIDEBAR -->
+        <aside class="left-sidebar">
+            <div class="card">
+                <div class="card-title"><i class="fa-solid fa-shield-halved"></i> Admin</div>
+                
+                <div class="section-title">Posts</div>
+                <div class="filter-group">
+                    <select id="postsCategory">
+                        <option value="">Category</option>
+                        <option value="cs">Computer Science</option>
+                        <option value="math">Mathematics</option>
+                        <option value="phys">Physics</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <select id="postsSpecialty">
+                        <option value="">Specialty</option>
+                        <option value="L1">L1</option>
+                        <option value="L2">L2</option>
+                        <option value="L3">L3</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <select id="postsLevel">
+                        <option value="">Level</option>
+                        <option value="beginner">Beginner</option>
+                        <option value="intermediate">Intermediate</option>
+                        <option value="advanced">Advanced</option>
+                    </select>
+                </div>
+
+                <div class="section-title">Users</div>
+                <div class="filter-group">
+                    <input type="text" placeholder="Search users...">
+                </div>
+                <div class="filter-group">
+                    <select id="usersCategory">
+                        <option value="">Category</option>
+                        <option value="cs">Computer Science</option>
+                        <option value="math">Mathematics</option>
+                        <option value="phys">Physics</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <select id="usersSpecialty">
+                        <option value="">Specialty</option>
+                        <option value="L1">L1</option>
+                        <option value="L2">L2</option>
+                        <option value="L3">L3</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <select id="usersLevel">
+                        <option value="">Level</option>
+                        <option value="beginner">Beginner</option>
+                        <option value="intermediate">Intermediate</option>
+                        <option value="advanced">Advanced</option>
+                    </select>
+                </div>
+            </div>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="admin-content">
+            
+            <!-- POSTS SECTION -->
+            <div class="card">
+                <div class="section-header">
+                    <h2><i class="fa-solid fa-file-alt"></i> Posts</h2>
+                    <div style="display: flex; gap: 10px; align-items: center;">
+                        <select class="sort-dropdown" id="sortPosts">
+                            <option value="recent">Most Recent</option>
+                            <option value="popular">Most Popular</option>
+                            <option value="oldest">Oldest</option>
+                        </select>
+                        <div class="view-toggle">
+                            <button class="view-btn active" onclick="switchPostsView('list')"><i class="fa-solid fa-list"></i></button>
+                            <button class="view-btn" onclick="switchPostsView('grid')"><i class="fa-solid fa-grip"></i></button>
+                        </div>
+                        <button class="search-btn">Search</button>
+                    </div>
+                </div>
+
+                <div id="postsList" class="posts-list">
+                    
+                    <div class="post-item">
+                        <div class="post-item-header">
+                            <div>
+                                <div class="post-item-title">Lecture 5 Notes [Computer Science L2]</div>
+                                <div class="post-item-meta">Posted by Ahmed K. • April 25, 2024</div>
+                            </div>
+                            <div class="post-item-actions">
+                                <button class="action-icon-btn"><i class="fa-solid fa-eye"></i></button>
+                                <button class="action-icon-btn"><i class="fa-solid fa-edit"></i></button>
+                                <button class="delete-btn"><i class="fa-solid fa-trash"></i></button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="post-item">
+                        <div class="post-item-header">
+                            <div>
+                                <div class="post-item-title">Exam Schedule [Mathematics L2]</div>
+                                <div class="post-item-meta">Posted by Sarah M. • April 24, 2024</div>
+                            </div>
+                            <div class="post-item-actions">
+                                <button class="action-icon-btn"><i class="fa-solid fa-eye"></i></button>
+                                <button class="action-icon-btn"><i class="fa-solid fa-edit"></i></button>
+                                <button class="delete-btn"><i class="fa-solid fa-trash"></i></button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="post-item">
+                        <div class="post-item-header">
+                            <div>
+                                <div class="post-item-title">Solution to Midterm Problems [Physics L1]</div>
+                                <div class="post-item-meta">Posted by Youssef O. • April 23, 2024</div>
+                            </div>
+                            <div class="post-item-actions">
+                                <button class="action-icon-btn"><i class="fa-solid fa-eye"></i></button>
+                                <button class="action-icon-btn"><i class="fa-solid fa-edit"></i></button>
+                                <button class="delete-btn"><i class="fa-solid fa-trash"></i></button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="post-item">
+                        <div class="post-item-header">
+                            <div>
+                                <div class="post-item-title">Project Guidelines [Web Dev L3]</div>
+                                <div class="post-item-meta">Posted by Laura B. • April 22, 2024</div>
+                            </div>
+                            <div class="post-item-actions">
+                                <button class="action-icon-btn"><i class="fa-solid fa-eye"></i></button>
+                                <button class="action-icon-btn"><i class="fa-solid fa-edit"></i></button>
+                                <button class="delete-btn"><i class="fa-solid fa-trash"></i></button>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div id="postsGrid" class="hidden">
+                    <p style="color: var(--text-muted); text-align: center; padding: 20px;">Grid view will display posts in a card layout</p>
+                </div>
+            </div>
+
+            <!-- USERS SECTION -->
+            <div class="card">
+                <div class="section-header">
+                    <h2><i class="fa-solid fa-users"></i> Users</h2>
+                    <button class="search-btn">Search</button>
+                </div>
+
+                <div id="usersList">
+                    
+                    <div class="user-item">
+                        <div class="user-info">
+                            <img src="https://i.pravatar.cc/100?img=11" alt="Ali" class="user-avatar">
+                            <div class="user-details">
+                                <h4>Ali B.</h4>
+                                <p><i class="fa-regular fa-square"></i> L1</p>
+                            </div>
+                        </div>
+                        <div class="user-actions">
+                            <button class="user-action-btn"><i class="fa-solid fa-eye"></i></button>
+                            <button class="user-action-btn"><i class="fa-solid fa-edit"></i></button>
+                            <button class="remove-btn" onclick="removeUser(this)"><i class="fa-solid fa-times"></i></button>
+                        </div>
+                    </div>
+
+                    <div class="user-item">
+                        <div class="user-info">
+                            <img src="https://i.pravatar.cc/100?img=20" alt="Nour" class="user-avatar">
+                            <div class="user-details">
+                                <h4>Nour H.</h4>
+                                <p><i class="fa-regular fa-square"></i> L1</p>
+                            </div>
+                        </div>
+                        <div class="user-actions">
+                            <button class="user-action-btn"><i class="fa-solid fa-eye"></i></button>
+                            <button class="user-action-btn"><i class="fa-solid fa-edit"></i></button>
+                            <button class="remove-btn" onclick="removeUser(this)"><i class="fa-solid fa-times"></i></button>
+                        </div>
+                    </div>
+
+                    <div class="user-item">
+                        <div class="user-info">
+                            <img src="https://i.pravatar.cc/100?img=15" alt="Youssef" class="user-avatar">
+                            <div class="user-details">
+                                <h4>Youssef O.</h4>
+                                <p><i class="fa-regular fa-square"></i> L2</p>
+                            </div>
+                        </div>
+                        <div class="user-actions">
+                            <button class="user-action-btn"><i class="fa-solid fa-eye"></i></button>
+                            <button class="user-action-btn"><i class="fa-solid fa-edit"></i></button>
+                            <button class="remove-btn" onclick="removeUser(this)"><i class="fa-solid fa-times"></i></button>
+                        </div>
+                    </div>
+
+                    <div class="user-item">
+                        <div class="user-info">
+                            <img src="https://i.pravatar.cc/100?img=5" alt="Sarah" class="user-avatar">
+                            <div class="user-details">
+                                <h4>Sarah M.</h4>
+                                <p><i class="fa-regular fa-square"></i> L3</p>
+                            </div>
+                        </div>
+                        <div class="user-actions">
+                            <button class="user-action-btn"><i class="fa-solid fa-eye"></i></button>
+                            <button class="user-action-btn"><i class="fa-solid fa-edit"></i></button>
+                            <button class="remove-btn" onclick="removeUser(this)"><i class="fa-solid fa-times"></i></button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <script>
+        function switchPostsView(view) {
+            const listView = document.getElementById('postsList');
+            const gridView = document.getElementById('postsGrid');
+            const buttons = document.querySelectorAll('.view-btn');
+
+            if (view === 'list') {
+                listView.classList.remove('hidden');
+                gridView.classList.add('hidden');
+                buttons[0].classList.add('active');
+                buttons[1].classList.remove('active');
+            } else {
+                listView.classList.add('hidden');
+                gridView.classList.remove('hidden');
+                buttons[0].classList.remove('active');
+                buttons[1].classList.add('active');
+            }
+        }
+
+        // Delete post
+        document.querySelectorAll('.delete-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                if (confirm('Are you sure you want to delete this post?')) {
+                    this.closest('.post-item').remove();
+                    alert('Post deleted successfully!');
+                }
+            });
+        });
+
+        // Remove user
+        function removeUser(btn) {
+            if (confirm('Are you sure you want to remove this user?')) {
+                btn.closest('.user-item').remove();
+                alert('User removed successfully!');
+            }
+        }
+    </script>
+<script src="admin.js"></script>
+</body>
+</html>

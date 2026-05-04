@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UniShare - Login/Subscribe</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-bg: #f4f5f8;
+            --text-dark: #1e293b;
+            --text-muted: #64748b;
+            --blue-accent: #2c4d8c;
+            --btn-blue: #2f56a6;
+            --border-color: #d1d5db;
+            --white: #ffffff;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+
+        body { background-color: var(--primary-bg); color: var(--text-dark); }
+
+        header {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 10px 40px; background-color: var(--white);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .logo { font-size: 28px; font-weight: bold; color: black; display: flex; align-items: center; gap: 8px; }
+
+        .header-right { display: flex; align-items: center; gap: 20px; color: var(--blue-accent); font-weight: 500; }
+        .header-right a { text-decoration: none; color: var(--blue-accent); }
+
+        .login-container {
+            display: flex; justify-content: center; align-items: center;
+            min-height: calc(100vh - 60px); padding: 40px 20px;
+        }
+
+        .login-box {
+            background-color: #e8ecf5; border-radius: 12px; padding: 50px;
+            width: 100%; max-width: 420px; box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        .login-header { text-align: center; margin-bottom: 30px; }
+        .login-header .logo { justify-content: center; margin-bottom: 15px; font-size: 32px; }
+        .login-header h2 { color: var(--text-dark); font-size: 26px; font-weight: 600; }
+
+        .form-group { margin-bottom: 14px; }
+        .form-group label { display: block; color: var(--text-dark); font-size: 13px; margin-bottom: 5px; font-weight: 500; }
+
+        .form-group input,
+        .form-group select {
+            width: 100%; padding: 10px; border: 1px solid var(--border-color);
+            border-radius: 6px; font-size: 13px; color: var(--text-dark);
+            background-color: var(--white); transition: border-color 0.2s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none; border-color: var(--btn-blue);
+            box-shadow: 0 0 0 3px rgba(47,86,166,0.1);
+        }
+
+        .login-btn, .subscribe-btn {
+            width: 100%; padding: 12px; background-color: var(--btn-blue);
+            color: white; border: none; border-radius: 6px; font-size: 14px;
+            font-weight: 600; cursor: pointer; margin-bottom: 15px;
+            transition: background-color 0.3s;
+        }
+
+        .login-btn:hover, .subscribe-btn:hover { background-color: #1e3a5f; }
+
+        .photo-buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 6px; }
+
+        .photo-btn {
+            padding: 10px; border: 1px solid var(--border-color);
+            background-color: var(--white); border-radius: 6px; cursor: pointer;
+            font-size: 13px; font-weight: 600; color: var(--text-dark);
+            transition: all 0.3s; display: flex; align-items: center;
+            justify-content: center; gap: 6px;
+        }
+
+        .photo-btn:hover { background-color: #f1f5f9; border-color: var(--btn-blue); }
+        .photo-btn.selected { background-color: #27ae60; color: white; border-color: #27ae60; }
+
+        .toggle-form { text-align: center; margin-top: 15px; font-size: 13px; color: var(--text-muted); }
+        .toggle-form a { color: var(--btn-blue); cursor: pointer; text-decoration: none; font-weight: 600; }
+
+        .form-section { display: none; }
+        .form-section.active { display: block; }
+
+        .alert {
+            padding: 10px 14px; border-radius: 6px; font-size: 13px;
+            margin-bottom: 14px; text-align: center; display: none;
+        }
+        .alert.error { background: #fee2e2; color: #b91c1c; border: 1px solid #fca5a5; display: block; }
+        .alert.success { background: #dcfce7; color: #15803d; border: 1px solid #86efac; display: block; }
+
+        .spinner {
+            display: inline-block; width: 14px; height: 14px;
+            border: 2px solid #fff; border-top-color: transparent;
+            border-radius: 50%; animation: spin 0.6s linear infinite;
+            margin-right: 6px; vertical-align: middle;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo"><i class="fa-solid fa-graduation-cap"></i> UniShare</div>
+    <div class="header-right">
+        <a href="#">Help</a>
+    </div>
+</header>
+
+<div class="login-container">
+    <div class="login-box">
+        <div class="login-header">
+            <div class="logo"><i class="fa-solid fa-graduation-cap"></i> U</div>
+            <h2 id="formTitle">Login / Subscribe</h2>
+        </div>
+
+        <!-- Alert box -->
+        <div id="alertBox" class="alert"></div>
+
+        <!-- ══ LOGIN FORM ══ -->
+        <form id="loginForm" class="form-section active"
+              action="auth.php" method="POST" enctype="multipart/form-data">
+            <input type="hidden" name="action" value="login">
+
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" placeholder="Enter your email" required>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" placeholder="Enter your password" required>
+            </div>
+
+            <button type="submit" class="login-btn" id="loginBtn">Login</button>
+
+            <div class="toggle-form">
+                Don't have an account? <a onclick="toggleForm()">Subscribe</a>
+            </div>
+        </form>
+
+        <!-- ══ SUBSCRIBE FORM ══ -->
+        <form id="subscribeForm" class="form-section"
+              action="auth.php" method="POST" enctype="multipart/form-data">
+            <input type="hidden" name="action" value="register">
+
+            <!-- Hidden file inputs -->
+            <input type="file" id="photoInput" name="photo"      accept="image/*"                 style="display:none">
+            <input type="file" id="cardInput"  name="card_photo" accept="image/*,application/pdf" style="display:none">
+
+            <div class="form-group">
+                <label for="firstName">User Name</label>
+                <input type="text" id="firstName" name="username" placeholder="Your first name" required>
+            </div>
+
+            <div class="form-group">
+                <label for="lastName">Family Name</label>
+                <input type="text" id="lastName" name="family_name" placeholder="Your last name" required>
+            </div>
+
+            <div class="form-group">
+                <label for="subEmail">Email</label>
+                <input type="email" id="subEmail" name="email" placeholder="Enter your email" required>
+            </div>
+
+            <div class="form-group">
+                <label for="subPassword">Password</label>
+                <input type="password" id="subPassword" name="password"
+                       placeholder="Create a password (min 6 chars)" required minlength="6">
+            </div>
+
+            <div class="form-group">
+                <label for="specialty">Specialty</label>
+                <select id="specialty" name="specialty" required>
+                    <option value="">Select your specialty</option>
+                    <option value="cs">Computer Science</option>
+                    <option value="eng">Engineering</option>
+                    <option value="med">Medicine</option>
+                    <option value="law">Law</option>
+                    <option value="business">Business</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="level">Academic Level</label>
+                <select id="level" name="level" required>
+                    <option value="">Select your level</option>
+                    <option value="l1">Level 1</option>
+                    <option value="l2">Level 2</option>
+                    <option value="l3">Level 3</option>
+                    <option value="l4">Level 4</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Profile Photo &amp; Student Card</label>
+                <div class="photo-buttons">
+                    <button type="button" class="photo-btn" id="photoBtn"
+                            onclick="document.getElementById('photoInput').click()">
+                        <i class="fa-solid fa-image"></i> Profile Photo
+                    </button>
+                    <button type="button" class="photo-btn" id="cardBtn"
+                            onclick="document.getElementById('cardInput').click()">
+                        <i class="fa-solid fa-id-card"></i> Student Card
+                    </button>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="studentId">Student ID</label>
+                <input type="text" id="studentId" name="student_id"
+                       placeholder="Your student ID number" required>
+            </div>
+
+            <button type="submit" class="subscribe-btn" id="subscribeBtn">Subscribe</button>
+
+            <div class="toggle-form">
+                Already have an account? <a onclick="toggleForm()">Login</a>
+            </div>
+        </form>
+
+    </div>
+</div>
+
+<script>
+// ── Toggle Login / Subscribe ───────────────────────────────────
+function toggleForm() {
+    const loginForm     = document.getElementById('loginForm');
+    const subscribeForm = document.getElementById('subscribeForm');
+    const formTitle     = document.getElementById('formTitle');
+    const alertBox      = document.getElementById('alertBox');
+
+    alertBox.className = 'alert'; // hide alert
+
+    if (loginForm.classList.contains('active')) {
+        loginForm.classList.remove('active');
+        subscribeForm.classList.add('active');
+        formTitle.textContent = 'Subscribe';
+    } else {
+        loginForm.classList.add('active');
+        subscribeForm.classList.remove('active');
+        formTitle.textContent = 'Login / Subscribe';
+    }
+}
+
+// ── File picker feedback ───────────────────────────────────────
+document.getElementById('photoInput').addEventListener('change', function () {
+    const btn = document.getElementById('photoBtn');
+    if (this.files.length) {
+        btn.innerHTML = '<i class="fa-solid fa-check"></i> ' + shorten(this.files[0].name);
+        btn.classList.add('selected');
+    }
+});
+
+document.getElementById('cardInput').addEventListener('change', function () {
+    const btn = document.getElementById('cardBtn');
+    if (this.files.length) {
+        btn.innerHTML = '<i class="fa-solid fa-check"></i> ' + shorten(this.files[0].name);
+        btn.classList.add('selected');
+    }
+});
+
+function shorten(name) {
+    return name.length > 14 ? name.substring(0, 12) + '…' : name;
+}
+
+// ── Read error/success from PHP redirect URL ───────────────────
+(function () {
+    const params = new URLSearchParams(window.location.search);
+    const alertBox = document.getElementById('alertBox');
+
+    const errorMap = {
+        'empty':          'Please enter your email and password.',
+        'invalid':        'Incorrect email or password. Please try again.',
+        'empty_register': 'Please fill in all required fields.',
+        'invalid_email':  'Please enter a valid email address.',
+        'email_exists':   'This email is already registered. Please login.',
+        'db_error':       'A database error occurred. Please try again.'
+    };
+
+    const successMap = {
+        'registered': 'Account created successfully! You can now login.'
+    };
+
+    if (params.get('error')) {
+        alertBox.textContent = errorMap[params.get('error')] || 'An error occurred.';
+        alertBox.className = 'alert error';
+        // Show subscribe form for register errors
+        const registerErrors = ['empty_register','invalid_email','email_exists','db_error'];
+        if (registerErrors.includes(params.get('error'))) {
+            document.getElementById('loginForm').classList.remove('active');
+            document.getElementById('subscribeForm').classList.add('active');
+            document.getElementById('formTitle').textContent = 'Subscribe';
+        }
+    }
+
+    if (params.get('success')) {
+        alertBox.textContent = successMap[params.get('success')] || 'Success!';
+        alertBox.className = 'alert success';
+    }
+})();
+
+// ── Loading state on submit ────────────────────────────────────
+document.getElementById('loginForm').addEventListener('submit', function () {
+    const btn = document.getElementById('loginBtn');
+    btn.innerHTML = '<span class="spinner"></span> Logging in…';
+    btn.disabled = true;
+});
+
+document.getElementById('subscribeForm').addEventListener('submit', function () {
+    const btn = document.getElementById('subscribeBtn');
+    btn.innerHTML = '<span class="spinner"></span> Creating account…';
+    btn.disabled = true;
+});
+</script>
+
+</body>
+</html>

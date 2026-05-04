@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UniShare Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* --- CSS VARIABLES & RESET --- */
+        :root {
+            --primary-bg: #f4f5f8;
+            --hero-bg: #e5eaf4;
+            --text-dark: #1e293b;
+            --text-muted: #64748b;
+            --blue-accent: #2c4d8c;
+            --btn-blue: #2f56a6;
+            --border-color: #d1d5db;
+            --white: #ffffff;
+            --gold: #eab308;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--primary-bg);
+            color: var(--text-dark);
+        }
+
+        /* --- HEADER --- */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 40px;
+            background-color: var(--white);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: black;
+            display: flex;
+            align-items: center;
+        }
+
+        .search-container {
+            position: relative;
+        }
+
+        .search-container input {
+            background-color: #f1f5f9;
+            border: none;
+            border-radius: 20px;
+            padding: 8px 15px 8px 35px;
+            outline: none;
+            width: 40px;
+            transition: width 0.3s;
+        }
+
+        .search-container i {
+            position: absolute;
+            left: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            color: var(--blue-accent);
+            font-weight: 500;
+        }
+
+        .header-right a {
+            text-decoration: none;
+            color: var(--blue-accent);
+        }
+
+        .avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: #ccc;
+            object-fit: cover;
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            background-color: var(--hero-bg);
+            padding: 20px 40px;
+            text-align: center;
+            color: var(--blue-accent);
+            border-bottom: 1px solid var(--border-color);
+            line-height: 1.6;
+            font-size: 15px;
+        }
+
+        .hero strong {
+            font-weight: 700;
+        }
+
+        /* --- MAIN LAYOUT GRID --- */
+        .container {
+            display: grid;
+            grid-template-columns: 220px 1fr 260px;
+            gap: 20px;
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 0 20px;
+            align-items: start;
+        }
+
+        .card {
+            background-color: var(--white);
+            border: 1px solid var(--border-color);
+            padding: 15px;
+            margin-bottom: 15px;
+        }
+
+        .card-title {
+            color: var(--blue-accent);
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        /* --- LEFT SIDEBAR --- */
+        .filter-group {
+            margin-bottom: 12px;
+        }
+
+        .filter-group label {
+            display: block;
+            color: var(--blue-accent);
+            font-weight: 600;
+            margin-bottom: 5px;
+            font-size: 14px;
+        }
+
+        .filter-group input, .filter-group select {
+            width: 100%;
+            padding: 6px;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            color: var(--blue-accent);
+        }
+
+        .recent-post-link {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+            font-size: 13px;
+        }
+        .recent-post-link:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        .recent-post-link h4 {
+            color: var(--blue-accent);
+            font-weight: 600;
+        }
+        .recent-post-link span {
+            color: var(--text-muted);
+        }
+        .color-tag {
+            width: 6px;
+            height: 12px;
+            background-color: #60a5fa;
+            border-radius: 2px;
+        }
+        .tag-green { background-color: #34d399; }
+
+        /* --- MIDDLE FEED --- */
+        .feed-header {
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 10px;
+        }
+
+        .post-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 10px;
+        }
+
+        .post-user-info {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .post-user-info h3 {
+            color: var(--blue-accent);
+            font-size: 15px;
+            margin: 0;
+        }
+
+        .post-date {
+            color: var(--text-muted);
+            font-size: 12px;
+        }
+
+        .star-icon {
+            color: var(--gold);
+            font-size: 18px;
+        }
+
+        .post-title {
+            color: var(--blue-accent);
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .post-title span {
+            color: var(--text-muted);
+            font-weight: normal;
+        }
+
+        .post-image-placeholder {
+            width: 100%;
+            height: 200px;
+            background-color: #e2e8f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 6px;
+            border: 4px solid #475569;
+            margin-bottom: 10px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .post-text {
+            font-size: 14px;
+            color: var(--text-dark);
+            line-height: 1.5;
+            margin-bottom: 10px;
+        }
+
+        .attachment {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background-color: #f8fafc;
+            border: 1px solid var(--border-color);
+            padding: 10px;
+            color: var(--text-dark);
+            font-size: 13px;
+            margin-bottom: 15px;
+            border-radius: 4px;
+        }
+
+        .post-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid #eee;
+            padding-top: 10px;
+        }
+
+        .action-left {
+            display: flex;
+            gap: 15px;
+            color: var(--text-muted);
+            align-items: center;
+        }
+
+        .action-btn {
+            background-color: var(--btn-blue);
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        /* --- RIGHT SIDEBAR --- */
+        .comment-item {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+            font-size: 13px;
+        }
+
+        .comment-content h4 {
+            color: var(--text-dark);
+            margin-bottom: 2px;
+        }
+
+        .comment-content h4 span {
+            color: var(--text-muted);
+            font-weight: normal;
+            font-size: 11px;
+        }
+
+        .comment-reply {
+            color: var(--text-muted);
+            font-size: 11px;
+            cursor: pointer;
+            margin-top: 5px;
+            display: inline-block;
+        }
+
+        .comment-input-area {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #eee;
+        }
+
+        .comment-input-area input {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+        }
+
+        .comment-input-area button {
+            align-self: flex-end;
+            background-color: var(--btn-blue);
+            color: white;
+            border: none;
+            padding: 6px 15px;
+            border-radius: 4px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .connected-user {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+            font-size: 14px;
+            color: var(--blue-accent);
+            font-weight: 600;
+        }
+
+        .status-dot {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: white;
+            border: 1px solid #ccc;
+        }
+        .status-online { background-color: #34d399; border-color: #34d399; }
+        .status-away { background-color: #fbbf24; border-color: #fbbf24; }
+
+        /* --- NAVBAR --- */
+        .navbar {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            background-color: var(--white);
+            border-bottom: 2px solid var(--border-color);
+            padding: 8px 40px;
+        }
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            padding: 8px 18px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-muted);
+            transition: all 0.2s;
+        }
+        .nav-link:hover { background-color: #f1f5f9; color: var(--blue-accent); }
+        .nav-link.active { background-color: var(--blue-accent); color: white; }
+        .nav-link i { font-size: 15px; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-left">
+            <div class="logo"><i class="fa-solid fa-graduation-cap"></i> U</div>
+            <div class="search-container">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" placeholder="">
+            </div>
+        </div>
+        <div class="header-right">
+            <a href="01-Login-Page.html">Help</a>
+            <a href="auth.php?logout=1">Logout</a>
+            <img src="https://i.pravatar.cc/100?img=11" alt="User Avatar" class="avatar">
+        </div>
+    </header>
+
+    <nav class="navbar">
+        <a href="00-Home-Page.html" class="nav-link active"><i class="fa-solid fa-house"></i> Home</a>
+        <a href="02-Posts-Page.html" class="nav-link"><i class="fa-solid fa-pen-to-square"></i> My Posts</a>
+        <a href="03-Favorites-Page.html" class="nav-link"><i class="fa-solid fa-star"></i> Favorites</a>
+        <a href="auth.php?logout=1" class="nav-link"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+    </nav>
+
+    <div class="hero">
+        Connect, share, and succeed with UniShare. The <strong>ultimate</strong> social network built <strong>exclusively for university students</strong>. Easily exchange course materials, lecture notes, and essential information with <strong>classmates</strong>. <strong>collaborate on projects</strong>, ask <strong>questions</strong>, and build your academic community—all in one <strong>dedicated space</strong> designed to enhance your learning experience.
+    </div>
+
+    <div class="container">
+        
+        <aside class="left-sidebar">
+            <div class="card">
+                <div class="card-title">Result:</div>
+                <div class="filter-group">
+                    <label>Keywords:</label>
+                    <input type="text">
+                </div>
+                <div class="filter-group">
+                    <label>Category</label>
+                    <select><option></option></select>
+                </div>
+                <div class="filter-group">
+                    <label>Specialty</label>
+                    <select><option></option></select>
+                </div>
+                <div class="filter-group">
+                    <label>Level</label>
+                    <select><option></option></select>
+                </div>
+            </div>
+
+            <div class="card" style="background: transparent; border: none; padding: 0;">
+                <div class="card-title" style="color: var(--text-dark); font-size: 15px; margin-bottom: 10px;">Recent Posts:</div>
+                <div class="card">
+                    <div class="recent-post-link">
+                        <div>
+                            <h4>Project Guidelines</h4>
+                            <span>Youssef O.</span>
+                        </div>
+                        <div class="color-tag"></div>
+                    </div>
+                    <div class="recent-post-link">
+                        <div>
+                            <h4>Workshop Announce...</h4>
+                            <span>Nour H.</span>
+                        </div>
+                        <div class="color-tag"></div>
+                    </div>
+                    <div class="recent-post-link">
+                        <div>
+                            <h4>Lecture 5 Notes</h4>
+                            <span>Sarah M.</span>
+                        </div>
+                        <div class="color-tag tag-green"></div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <main class="feed">
+            <div class="feed-header">
+                Recent Posts <i class="fa-solid fa-caret-down"></i>
+            </div>
+
+            <div class="card">
+                <div class="post-header">
+                    <div class="post-user-info">
+                        <img src="https://i.pravatar.cc/100?img=5" alt="Sarah" class="avatar">
+                        <div>
+                            <h3>Sarah M.</h3>
+                            <div class="post-date"><i class="fa-solid fa-circle" style="font-size: 6px; color: #34d399;"></i> April 24, 2024</div>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-star star-icon"></i>
+                </div>
+                <div class="post-title">
+                    Lecture 5 Notes <span>[Computer Science L2]</span>
+                </div>
+                
+                <div class="post-image-placeholder">
+                    <svg width="100%" height="100%" viewBox="0 0 300 150" style="background:#e4dccb;">
+                        <polygon points="0,150 150,150 150,80 50,130" fill="#4b998d"/>
+                        <polygon points="150,150 300,150 250,60 150,110" fill="#3a776e"/>
+                        <circle cx="90" cy="50" r="15" fill="#facc15"/>
+                    </svg>
+                </div>
+
+                <div class="attachment">
+                    <i class="fa-solid fa-file-lines" style="font-size: 18px; color: #666;"></i>
+                    Lecture_5_Notes_CS_L2.pdf
+                </div>
+                <div class="post-actions">
+                    <div class="action-left">
+                        <img src="https://i.pravatar.cc/100?img=11" alt="Avatar" class="avatar" style="width:24px; height:24px;">
+                        <i class="fa-solid fa-comment-dots" style="font-size: 20px;"></i>
+                        <i class="fa-solid fa-download" style="font-size: 20px;"></i>
+                    </div>
+                    <button class="action-btn"><i class="fa-solid fa-star"></i></button>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="post-header">
+                    <div class="post-user-info">
+                        <img src="https://i.pravatar.cc/100?img=12" alt="Ahmed" class="avatar">
+                        <div>
+                            <h3>Ahmed K.</h3>
+                            <div class="post-date"><i class="fa-solid fa-circle" style="font-size: 6px; color: #ccc;"></i> April 23, 2024</div>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-star star-icon"></i>
+                </div>
+                <div class="post-title">
+                    Exam Schedule <span>[Mathematics L2]</span>
+                </div>
+                <div class="post-text">
+                    Some of the current chedules for tthe midterm exam schedule, I'll sulve sure late listed.<br>
+                    Some of the current chedules for tthe midterm exam schedule, I'll sulve sure late listed.<br>
+                    Some of the current chedules for tthe midterm exam schedule, I'll sulve sure late listed.
+                </div>
+                <div class="post-actions">
+                    <div class="action-left">
+                        <img src="https://i.pravatar.cc/100?img=11" alt="Avatar" class="avatar" style="width:24px; height:24px;">
+                        <i class="fa-solid fa-comment-dots" style="font-size: 20px;"></i>
+                        <i class="fa-solid fa-download" style="font-size: 20px;"></i>
+                    </div>
+                    <button class="action-btn"><i class="fa-solid fa-star"></i></button>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="post-header">
+                    <div class="post-user-info">
+                        <img src="https://i.pravatar.cc/100?img=9" alt="Laura" class="avatar">
+                        <div>
+                            <h3>Laura B.</h3>
+                            <div class="post-date"><i class="fa-solid fa-circle" style="font-size: 6px; color: #ccc;"></i> April 22, 2024</div>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-star star-icon"></i>
+                </div>
+                <div class="post-title">
+                    Solution to Midterm Problems <span>[Physics L1]</span>
+                </div>
+                <div class="post-text" style="font-weight: 600; color: var(--blue-accent); margin-bottom: 20px;">
+                    Posts <span style="font-weight: normal; color: var(--text-dark);">start at 6. tomorrow</span>
+                </div>
+                <div class="attachment">
+                    <i class="fa-solid fa-file-lines" style="font-size: 18px; color: #666;"></i>
+                    Midterm_Solutions_Physics_L1.pdf
+                </div>
+            </div>
+
+        </main>
+
+        <aside class="right-sidebar">
+            <div class="card">
+                <div class="card-title">Comments:</div>
+                
+                <div class="comment-item">
+                    <img src="https://i.pravatar.cc/100?img=11" alt="Ali" class="avatar" style="width:30px; height:30px;">
+                    <div class="comment-content">
+                        <h4>Ali B. <span>30 min ago</span></h4>
+                        <p>Thanks for the notes! helpful, Sarah.</p>
+                        <span class="comment-reply"><i class="fa-regular fa-clock"></i> Reply</span>
+                    </div>
+                </div>
+
+                <div class="comment-item">
+                    <img src="https://i.pravatar.cc/100?img=20" alt="Nour" class="avatar" style="width:30px; height:30px;">
+                    <div class="comment-content">
+                        <h4>Nour H. <span>1 hr ago</span></h4>
+                        <p>Is the midterm on Thursday or Friday?</p>
+                        <span class="comment-reply"><i class="fa-solid fa-magnifying-glass" style="font-size: 10px;"></i> Reply</span>
+                    </div>
+                </div>
+
+                <div class="comment-item">
+                    <img src="https://i.pravatar.cc/100?img=15" alt="Youssef" class="avatar" style="width:30px; height:30px;">
+                    <div class="comment-content">
+                        <h4>Youssef O. <span>2 hr ago</span></h4>
+                        <p>These solutions are much appreciated, Laura.</p>
+                        <span class="comment-reply"><i class="fa-solid fa-magnifying-glass" style="font-size: 10px;"></i> Reply</span>
+                    </div>
+                </div>
+
+                <div class="comment-input-area">
+                    <input type="text" placeholder="Write a comment...">
+                    <button>Post</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">Last Connected</div>
+                
+                <div class="connected-user">
+                    <img src="https://i.pravatar.cc/100?img=11" alt="Ali" class="avatar">
+                    <div>
+                        Ali B. <br>
+                        <span style="font-size: 11px; color: var(--text-muted); font-weight: normal;">Ali <i class="fa-regular fa-square"></i></span>
+                    </div>
+                </div>
+
+                <div class="connected-user">
+                    <img src="https://i.pravatar.cc/100?img=20" alt="Nour" class="avatar">
+                    <div>
+                        Nour H. <br>
+                        <span style="font-size: 11px; color: var(--text-muted); font-weight: normal;">Nour H <i class="fa-regular fa-square"></i></span>
+                    </div>
+                </div>
+
+                <div class="connected-user">
+                    <img src="https://i.pravatar.cc/100?img=15" alt="Youssef" class="avatar">
+                    <div>
+                        Youssef O. <br>
+                        <span style="font-size: 11px; color: var(--text-muted); font-weight: normal;">Sarah O <span class="status-dot status-away"></span></span>
+                    </div>
+                </div>
+
+                <div class="connected-user">
+                    <img src="https://i.pravatar.cc/100?img=5" alt="Sarah" class="avatar">
+                    <div>
+                        Sarah M. <br>
+                        <span style="font-size: 11px; color: var(--text-muted); font-weight: normal;">Sarah M. <span class="status-dot status-online"></span></span>
+                    </div>
+                </div>
+
+            </div>
+        </aside>
+    </div>
+<script src="home.js"></script>
+</body>
+</html>

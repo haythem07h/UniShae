@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UniShare - Favorites</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* --- CSS VARIABLES & RESET --- */
+        :root {
+            --primary-bg: #f4f5f8;
+            --hero-bg: #e5eaf4;
+            --text-dark: #1e293b;
+            --text-muted: #64748b;
+            --blue-accent: #2c4d8c;
+            --btn-blue: #2f56a6;
+            --border-color: #d1d5db;
+            --white: #ffffff;
+            --gold: #eab308;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--primary-bg);
+            color: var(--text-dark);
+        }
+
+        /* --- HEADER --- */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 40px;
+            background-color: var(--white);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: black;
+            display: flex;
+            align-items: center;
+        }
+
+        .search-container {
+            position: relative;
+        }
+
+        .search-container input {
+            background-color: #f1f5f9;
+            border: none;
+            border-radius: 20px;
+            padding: 8px 15px 8px 35px;
+            outline: none;
+            width: 40px;
+            transition: width 0.3s;
+        }
+
+        .search-container input:focus {
+            width: 250px;
+        }
+
+        .search-container i {
+            position: absolute;
+            left: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            color: var(--blue-accent);
+            font-weight: 500;
+        }
+
+        .header-right a {
+            text-decoration: none;
+            color: var(--blue-accent);
+        }
+
+        .avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: #ccc;
+            object-fit: cover;
+        }
+
+        /* --- MAIN LAYOUT --- */
+        .container {
+            display: grid;
+            grid-template-columns: 220px 1fr;
+            gap: 20px;
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 0 20px;
+            align-items: start;
+        }
+
+        .card {
+            background-color: var(--white);
+            border: 1px solid var(--border-color);
+            padding: 15px;
+            margin-bottom: 15px;
+        }
+
+        .card-title {
+            color: var(--blue-accent);
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        /* --- LEFT SIDEBAR --- */
+        .filter-group {
+            margin-bottom: 12px;
+        }
+
+        .filter-group label {
+            display: block;
+            color: var(--blue-accent);
+            font-weight: 600;
+            margin-bottom: 5px;
+            font-size: 14px;
+        }
+
+        .filter-group input, 
+        .filter-group select {
+            width: 100%;
+            padding: 6px;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            color: var(--text-dark);
+        }
+
+        /* --- MAIN FEED --- */
+        .feed-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .feed-header h2 {
+            font-weight: 600;
+            color: var(--text-dark);
+            font-size: 18px;
+        }
+
+        .feed-controls {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .sort-dropdown {
+            padding: 8px 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            background-color: var(--white);
+            cursor: pointer;
+            font-size: 13px;
+            color: var(--text-dark);
+        }
+
+        .view-toggle {
+            display: flex;
+            gap: 5px;
+        }
+
+        .view-btn {
+            padding: 8px 10px;
+            border: 1px solid var(--border-color);
+            background-color: var(--white);
+            cursor: pointer;
+            border-radius: 4px;
+            color: var(--text-muted);
+            transition: all 0.3s;
+        }
+
+        .view-btn.active {
+            background-color: var(--btn-blue);
+            color: white;
+            border-color: var(--btn-blue);
+        }
+
+        .search-btn {
+            padding: 8px 15px;
+            background-color: var(--btn-blue);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 13px;
+        }
+
+        .post-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 10px;
+        }
+
+        .post-user-info {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .post-user-info h3 {
+            color: var(--blue-accent);
+            font-size: 15px;
+            margin: 0;
+        }
+
+        .post-date {
+            color: var(--text-muted);
+            font-size: 12px;
+        }
+
+        .star-icon {
+            color: var(--gold);
+            font-size: 18px;
+            cursor: pointer;
+        }
+
+        .post-title {
+            color: var(--blue-accent);
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .post-title span {
+            color: var(--text-muted);
+            font-weight: normal;
+        }
+
+        .post-image-placeholder {
+            width: 150px;
+            height: 100px;
+            background-color: #e2e8f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 6px;
+            border: 2px solid #d1d5db;
+            margin-bottom: 10px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .post-text {
+            font-size: 14px;
+            color: var(--text-dark);
+            line-height: 1.5;
+            margin-bottom: 10px;
+        }
+
+        .attachment {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background-color: #f8fafc;
+            border: 1px solid var(--border-color);
+            padding: 10px;
+            color: var(--text-dark);
+            font-size: 13px;
+            margin-bottom: 15px;
+            border-radius: 4px;
+        }
+
+        .post-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid #eee;
+            padding-top: 10px;
+            font-size: 14px;
+        }
+
+        .action-left {
+            display: flex;
+            gap: 15px;
+            color: var(--text-muted);
+            align-items: center;
+        }
+
+        .action-left img {
+            width: 24px;
+            height: 24px;
+        }
+
+        .action-icon {
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .action-icon:hover {
+            color: var(--btn-blue);
+        }
+
+        .remove-favorite-btn {
+            padding: 6px 10px;
+            background-color: #fee2e2;
+            color: #dc2626;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 12px;
+            transition: all 0.3s;
+        }
+
+        .remove-favorite-btn:hover {
+            background-color: #fecaca;
+        }
+
+        /* --- GRID VIEW --- */
+        .posts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 15px;
+        }
+
+        .post-card-grid {
+            background-color: var(--white);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .post-card-grid .post-image-placeholder {
+            width: 100%;
+            height: 150px;
+            border: none;
+            border-radius: 0;
+            margin: 0;
+        }
+
+        .post-card-grid .card-content {
+            padding: 15px;
+        }
+
+        .post-card-grid .post-title {
+            font-size: 15px;
+        }
+
+        /* --- LIST VIEW (DEFAULT) --- */
+        .posts-list {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--text-muted);
+        }
+
+        .empty-state i {
+            font-size: 48px;
+            margin-bottom: 20px;
+            opacity: 0.5;
+        }
+
+        .empty-state p {
+            font-size: 16px;
+            margin-bottom: 10px;
+        }
+
+        /* --- NAVBAR --- */
+        .navbar {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            background-color: var(--white);
+            border-bottom: 2px solid var(--border-color);
+            padding: 8px 40px;
+        }
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            padding: 8px 18px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-muted);
+            transition: all 0.2s;
+        }
+        .nav-link:hover { background-color: #f1f5f9; color: var(--blue-accent); }
+        .nav-link.active { background-color: var(--blue-accent); color: white; }
+        .nav-link i { font-size: 15px; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-left">
+            <div class="logo"><i class="fa-solid fa-graduation-cap"></i> U</div>
+            <div class="search-container">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" placeholder="">
+            </div>
+        </div>
+        <div class="header-right">
+            <a href="#">Help</a>
+            <a href="#">login ►</a>
+            <img src="https://i.pravatar.cc/100?img=11" alt="User Avatar" class="avatar">
+        </div>
+    </header>
+
+    <nav class="navbar">
+        <a href="00-Home-Page.html" class="nav-link"><i class="fa-solid fa-house"></i> Home</a>
+        <a href="02-Posts-Page.html" class="nav-link"><i class="fa-solid fa-pen-to-square"></i> My Posts</a>
+        <a href="03-Favorites-Page.html" class="nav-link active"><i class="fa-solid fa-star"></i> Favorites</a>
+        <a href="auth.php?logout=1" class="nav-link"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+    </nav>
+
+    <div class="container">
+        
+        <!-- LEFT SIDEBAR - FILTERS -->
+        <aside class="left-sidebar">
+            <div class="card">
+                <div class="card-title">Result:</div>
+                <div class="filter-group">
+                    <label>Keywords:</label>
+                    <input type="text" id="keywordFilter">
+                </div>
+                <div class="filter-group">
+                    <label>Category</label>
+                    <select id="categoryFilter">
+                        <option value="">All Categories</option>
+                        <option value="cs">Computer Science</option>
+                        <option value="math">Mathematics</option>
+                        <option value="phys">Physics</option>
+                        <option value="eng">Engineering</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Specialty</label>
+                    <select id="specialtyFilter">
+                        <option value="">All Specialties</option>
+                        <option value="L1">L1</option>
+                        <option value="L2">L2</option>
+                        <option value="L3">L3</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Level</label>
+                    <select id="levelFilter">
+                        <option value="">All Levels</option>
+                        <option value="beginner">Beginner</option>
+                        <option value="intermediate">Intermediate</option>
+                        <option value="advanced">Advanced</option>
+                    </select>
+                </div>
+            </div>
+        </aside>
+
+        <!-- MAIN FEED -->
+        <main class="feed">
+            <div class="feed-header">
+                <h2><i class="fa-solid fa-star" style="color: var(--gold);"></i> Favorites</h2>
+                <div class="feed-controls">
+                    <select class="sort-dropdown" id="sortDropdown">
+                        <option value="recent">Most Recent</option>
+                        <option value="popular">Most Popular</option>
+                        <option value="oldest">Oldest</option>
+                    </select>
+                    <div class="view-toggle">
+                        <button class="view-btn active" onclick="switchView('list')"><i class="fa-solid fa-list"></i></button>
+                        <button class="view-btn" onclick="switchView('grid')"><i class="fa-solid fa-grip"></i></button>
+                    </div>
+                    <button class="search-btn">Search</button>
+                </div>
+            </div>
+
+            <!-- Posts List View -->
+            <div id="listView" class="posts-list">
+                
+                <div class="card">
+                    <div class="post-header">
+                        <div class="post-user-info">
+                            <img src="https://i.pravatar.cc/100?img=5" alt="Ahmed" class="avatar">
+                            <div>
+                                <h3>Ahmed K.</h3>
+                                <div class="post-date"><i class="fa-solid fa-circle" style="font-size: 6px; color: #34d399;"></i> April 25, 2024</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="post-title">
+                        Lecture 5 Notes <span>[Computer Science L2]</span>
+                    </div>
+                    <div class="post-image-placeholder">
+                        <svg width="100%" height="100%" viewBox="0 0 150 100" style="background:#e4dccb;">
+                            <polygon points="0,100 75,100 75,50 25,80" fill="#4b998d"/>
+                            <polygon points="75,100 150,100 125,30 75,75" fill="#3a776e"/>
+                            <circle cx="45" cy="30" r="10" fill="#facc15"/>
+                        </svg>
+                    </div>
+                    <div class="attachment">
+                        <i class="fa-solid fa-file-lines"></i>
+                        Lecture_5_Notes_CS_L2.pdf
+                    </div>
+                    <div class="post-actions">
+                        <div class="action-left">
+                            <img src="https://i.pravatar.cc/100?img=11" alt="Avatar" class="avatar">
+                            <i class="fa-solid fa-comment-dots action-icon"></i>
+                            <i class="fa-solid fa-download action-icon"></i>
+                        </div>
+                        <button class="remove-favorite-btn" onclick="removeFavorite(this)"><i class="fa-solid fa-heart-crack"></i> Remove</button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="post-header">
+                        <div class="post-user-info">
+                            <img src="https://i.pravatar.cc/100?img=12" alt="Sarah" class="avatar">
+                            <div>
+                                <h3>Sarah M.</h3>
+                                <div class="post-date"><i class="fa-solid fa-circle" style="font-size: 6px; color: #ccc;"></i> April 24, 2024</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="post-title">
+                        Exam Schedule <span>[Mathematics L2]</span>
+                    </div>
+                    <div class="post-text">
+                        Updated schedule for the midterm exam. Please check your respective sections and dates carefully...
+                    </div>
+                    <div class="post-actions">
+                        <div class="action-left">
+                            <img src="https://i.pravatar.cc/100?img=11" alt="Avatar" class="avatar">
+                            <i class="fa-solid fa-comment-dots action-icon"></i>
+                            <i class="fa-solid fa-download action-icon"></i>
+                        </div>
+                        <button class="remove-favorite-btn" onclick="removeFavorite(this)"><i class="fa-solid fa-heart-crack"></i> Remove</button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="post-header">
+                        <div class="post-user-info">
+                            <img src="https://i.pravatar.cc/100?img=9" alt="Youssef" class="avatar">
+                            <div>
+                                <h3>Youssef O.</h3>
+                                <div class="post-date"><i class="fa-solid fa-circle" style="font-size: 6px; color: #ccc;"></i> April 23, 2024</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="post-title">
+                        Solution to Midterm Problems <span>[Physics L1]</span>
+                    </div>
+                    <div class="post-text">
+                        Complete solutions for the midterm exam. Solutions include step-by-step explanations...
+                    </div>
+                    <div class="attachment">
+                        <i class="fa-solid fa-file-lines"></i>
+                        Midterm_Solutions_Physics_L1.pdf
+                    </div>
+                    <div class="post-actions">
+                        <div class="action-left">
+                            <img src="https://i.pravatar.cc/100?img=11" alt="Avatar" class="avatar">
+                            <i class="fa-solid fa-comment-dots action-icon"></i>
+                            <i class="fa-solid fa-download action-icon"></i>
+                        </div>
+                        <button class="remove-favorite-btn" onclick="removeFavorite(this)"><i class="fa-solid fa-heart-crack"></i> Remove</button>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Posts Grid View -->
+            <div id="gridView" class="posts-grid hidden">
+                
+                <div class="post-card-grid">
+                    <div class="post-image-placeholder">
+                        <svg width="100%" height="100%" viewBox="0 0 150 100" style="background:#e4dccb;">
+                            <polygon points="0,100 75,100 75,50 25,80" fill="#4b998d"/>
+                            <polygon points="75,100 150,100 125,30 75,75" fill="#3a776e"/>
+                            <circle cx="45" cy="30" r="10" fill="#facc15"/>
+                        </svg>
+                    </div>
+                    <div class="card-content">
+                        <h3 style="color: var(--blue-accent); font-size: 14px; margin-bottom: 5px;">Ahmed K.</h3>
+                        <div class="post-title">Lecture 5 Notes</div>
+                        <div style="font-size: 12px; color: var(--text-muted);">Computer Science L2</div>
+                    </div>
+                </div>
+
+                <div class="post-card-grid">
+                    <div class="post-image-placeholder" style="background-color: #fef3c7;"></div>
+                    <div class="card-content">
+                        <h3 style="color: var(--blue-accent); font-size: 14px; margin-bottom: 5px;">Sarah M.</h3>
+                        <div class="post-title">Exam Schedule</div>
+                        <div style="font-size: 12px; color: var(--text-muted);">Mathematics L2</div>
+                    </div>
+                </div>
+
+                <div class="post-card-grid">
+                    <div class="post-image-placeholder" style="background-color: #dbeafe;"></div>
+                    <div class="card-content">
+                        <h3 style="color: var(--blue-accent); font-size: 14px; margin-bottom: 5px;">Youssef O.</h3>
+                        <div class="post-title">Solution to Midterm</div>
+                        <div style="font-size: 12px; color: var(--text-muted);">Physics L1</div>
+                    </div>
+                </div>
+
+            </div>
+
+        </main>
+    </div>
+
+    <script>
+        function switchView(view) {
+            const listView = document.getElementById('listView');
+            const gridView = document.getElementById('gridView');
+            const buttons = document.querySelectorAll('.view-btn');
+
+            if (view === 'list') {
+                listView.classList.remove('hidden');
+                gridView.classList.add('hidden');
+                buttons[0].classList.add('active');
+                buttons[1].classList.remove('active');
+            } else {
+                listView.classList.add('hidden');
+                gridView.classList.remove('hidden');
+                buttons[0].classList.remove('active');
+                buttons[1].classList.add('active');
+            }
+        }
+
+        // Remove from favorites
+        function removeFavorite(btn) {
+            btn.closest('.card').remove();
+            alert('Post removed from favorites!');
+            
+            // Check if list is empty
+            const listView = document.getElementById('listView');
+            if (listView.children.length === 0) {
+                listView.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fa-solid fa-star"></i>
+                        <p>No favorite posts yet</p>
+                        <p style="font-size: 14px;">Mark posts as favorite to see them here</p>
+                    </div>
+                `;
+            }
+        }
+    </script>
+<script src="favorites.js"></script>
+</body>
+</html>
